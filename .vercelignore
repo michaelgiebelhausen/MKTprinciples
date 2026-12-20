@@ -1,0 +1,4 @@
+dist/
+cool-clemson/
+tests/
+.env*

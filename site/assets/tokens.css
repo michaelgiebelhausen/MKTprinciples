@@ -1,0 +1,62 @@
+:root {
+  /* Official Clemson colors */
+  --cc-orange: #f56600;
+  --cc-white: #ffffff;
+  --cc-regalia: #522d80;
+  --cc-diploma: #2e1a47;
+  --cc-avenue: #333333;
+  --cc-parchment: #efdbb2;
+  --cc-brick: #b94700;
+
+  /* Course surfaces and roles */
+  --cc-paper: #fbf7ef;
+  --cc-rule: #d4c8dd;
+  --cc-background: var(--cc-paper);
+  --cc-heading: var(--cc-diploma);
+  --cc-text: var(--cc-avenue);
+  --cc-link: var(--cc-regalia);
+  --cc-accent: var(--cc-orange);
+  --cc-on-accent: var(--cc-diploma);
+  --cc-focus: var(--cc-regalia);
+
+  /* Set optional web family variables when licensed font files or a kit are available. */
+  --cc-display: var(--cc-web-headline, "Tiempos Headline"), Georgia, "Times New Roman", serif;
+  --cc-reading: var(--cc-web-reading, "Tiempos Text"), Georgia, "Times New Roman", serif;
+  --cc-ui: var(--cc-web-sans, "Trade Gothic Next"), "Franklin Gothic Medium", Verdana, Arial, sans-serif;
+  --cc-condensed: var(--cc-web-condensed, "Trade Gothic Next Condensed"), "Arial Narrow", var(--cc-ui);
+
+  --cc-measure: 66ch;
+  --cc-content: 76rem;
+  --cc-gutter: clamp(1.125rem, 4vw, 4rem);
+  --cc-section: clamp(3rem, 7vw, 7rem);
+  --cc-body-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --cc-title-size: clamp(2.75rem, 7.8vw, 7rem);
+  --cc-section-title-size: clamp(2rem, 4.4vw, 4rem);
+  --cc-ease: cubic-bezier(.2, .65, .25, 1);
+  --cc-motion-quick: 180ms;
+  --cc-motion-chapter: 460ms;
+}
+
+[data-cc-theme="diploma"] {
+  --cc-background: var(--cc-diploma);
+  --cc-heading: var(--cc-white);
+  --cc-text: var(--cc-white);
+  --cc-link: var(--cc-parchment);
+  --cc-focus: var(--cc-white);
+  --cc-rule: #776588;
+}
+
+[data-cc-theme="orange"] {
+  --cc-background: var(--cc-orange);
+  --cc-heading: var(--cc-diploma);
+  --cc-text: var(--cc-diploma);
+  --cc-link: var(--cc-diploma);
+  --cc-focus: var(--cc-diploma);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cc-motion-quick: 0ms;
+    --cc-motion-chapter: 0ms;
+  }
+}
