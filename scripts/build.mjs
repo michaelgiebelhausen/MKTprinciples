@@ -1,6 +1,6 @@
 import { cp, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { course, chapters, schedule, modules, milestones, weekAnchor } from "../content/course.mjs";
+import { course, chapters, schedule, modules, milestones, oralExamWindow, weekAnchor } from "../content/course.mjs";
 import { assignments, policies } from "../content/guides.mjs";
 import { weeklyEvidence, weeklyPrompts, weeklyWorkflow } from "../content/weekly.mjs";
 import { knowledge, prompts } from "../content/knowledge.mjs";
@@ -128,8 +128,7 @@ function hero() {
 }
 
 function eventRow(entry) {
-  const more = entry.id === "orientation" ? link("/orientation/", "Open orientation →", "row-action") :
-    entry.id === "finals" ? link("/policies/#exams", "Exam guide →", "row-action") : "";
+  const more = entry.id === "orientation" ? link("/orientation/", "Open orientation →", "row-action") : "";
   return `<article class="week event" id="${weekAnchor(entry)}" data-start="${entry.start}" data-end="${entry.end}">
     <div class="week-when"><p class="week-dates">${range(entry.start, entry.end)}</p><p class="small-label">${escape(entry.kind)}</p><span class="current-label" hidden></span></div>
     <div><h3>${escape(entry.title)}</h3><p>${escape(entry.work)}</p>${more}</div>
@@ -209,16 +208,69 @@ function chapterBlock(chapter) {
   </section>`;
 }
 
+function examBlock({ id, title, placement, window, dateNote, details, links, calendarWeek = false }) {
+  const weekAttributes = calendarWeek ? ` data-start="${window.start}" data-end="${window.end}"` : "";
+  return `<section class="exam-band themed" data-cc-theme="diploma" id="${id}" aria-labelledby="${id}-title"${weekAttributes}>
+    <div class="wrap exam-band-inner">
+      <header>
+        <p class="eyebrow">${escape(placement)}</p>
+        <h3 id="${id}-title">${escape(title)}</h3>
+        <p class="exam-window"><strong>${range(window.start, window.end)}</strong> <span>${escape(dateNote)}</span></p>
+        ${calendarWeek ? '<span class="current-label" hidden></span>' : ""}
+      </header>
+      <div class="exam-band-copy">
+        ${details.map(({ label, explanation }) => `<div class="exam-detail"><h4>${escape(label)}</h4><p>${escape(explanation)}</p></div>`).join("")}
+        <div class="exam-links">${links.map(([href, label]) => link(href, label)).join("")}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+const finalsWeek = schedule.find(entry => entry.id === "finals");
+const finalsAnchor = weekAnchor(finalsWeek);
+const oralBand = examBlock({
+  id: "exam-1",
+  title: "Exam 1",
+  placement: "After Product and Price",
+  window: oralExamWindow,
+  dateNote: "Proposed recording window",
+  details: [{ label: "Recorded oral exam · Modules 01–06", explanation: "Apply a first-half marketing concept to a new situation. Record your response and submit it privately in Canvas." }],
+  links: [["/policies/#exams", "Exam 1 details →"], [course.canvas, "Open Canvas ↗"]],
+});
+const finalsBand = examBlock({
+  id: finalsAnchor,
+  title: "Final exam",
+  placement: "After Promotion and Place",
+  window: finalsWeek,
+  dateNote: "Finals week · Exact slot pending",
+  details: [
+    { label: "Required · Exam 2", explanation: "Everyone takes Exam 2 on Promotion and Place, modules 07–12." },
+    { label: "Optional · Exam 1 makeup or retake", explanation: "Take this separate assessment on Product and Price, modules 01–06, if you missed the recording or want another chance. If you take both, the higher score counts for Exam 1." },
+  ],
+  links: [["/policies/#exams", "Finals details →"], ["/policies/#respondus", "Respondus setup →"]],
+  calendarWeek: true,
+});
+
 const home = `${hero()}
-<section class="wrap schedule" id="schedule" aria-labelledby="schedule-title">
-  ${sectionHeading("Semester schedule", "Spring 2027 · Course planning draft", "schedule-title")}
-  <div class="schedule-note">
-    <p>Each module opens as a set. The listed due and close times are both <strong>${course.weeklyTime}</strong> for the NotebookLM exchange and Canvas quiz. ${link("/policies/#weekly-work", "Weekly work and late submissions")}</p>
-    ${link(course.calendar, "Academic calendar ↗", "quiet-link")}
+<section class="schedule" id="schedule" aria-labelledby="schedule-title">
+  <div class="wrap">
+    ${sectionHeading("Semester schedule", "Spring 2027 · Course planning draft", "schedule-title")}
+    <div class="schedule-note">
+      <p>Each module opens as a set. The listed due and close times are both <strong>${course.weeklyTime}</strong> for the NotebookLM exchange and Canvas quiz. ${link("/policies/#weekly-work", "Weekly work and late submissions")}</p>
+      <nav class="exam-jumps" aria-label="Exam and calendar links">
+        ${link("#exam-1", "Exam 1 ↓")}
+        ${link(`#${finalsAnchor}`, "Final exam ↓")}
+        ${link(course.calendar, "Academic calendar ↗")}
+      </nav>
+    </div>
+    ${eventRow(schedule[0])}
+    ${chapters.slice(0, 2).map(chapterBlock).join("")}
   </div>
-  ${eventRow(schedule[0])}
-  ${chapters.map(chapterBlock).join("")}
-  ${eventRow(schedule.at(-1))}
+  ${oralBand}
+  <div class="wrap">
+    ${chapters.slice(2).map(chapterBlock).join("")}
+  </div>
+  ${finalsBand}
 </section>
 <section class="wrap bottom-links" aria-label="Course next steps">
   ${link("/projects/", "Read the project briefs →")}

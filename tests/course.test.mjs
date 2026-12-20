@@ -64,6 +64,9 @@ test("generated internal routes and anchors point to published files", async () 
     assert.match(modulePage, /id="notebooklm"/);
     assert(modulePage.includes(weeklyPrompts[entry.id][0]));
   }
+  const homepage = pages.get("/");
+  assert.match(homepage, /id="price"[\s\S]*id="exam-1"[\s\S]*Recorded oral exam · Modules 01–06[\s\S]*id="promotion"/);
+  assert.match(homepage, /id="place"[\s\S]*id="week-2027-04-26"[\s\S]*Required · Exam 2[\s\S]*Optional · Exam 1 makeup or retake/);
   assert.match(pages.get("/policies/"), /id="respondus"/);
   assert.match(pages.get("/projects/"), /id="project-1"[\s\S]*id="project-2"/);
   for (const source of knowledge) {

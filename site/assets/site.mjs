@@ -1,6 +1,6 @@
 import { findAnswer } from "./retrieve.mjs";
 
-const rows = [...document.querySelectorAll(".week[data-start]")];
+const rows = [...document.querySelectorAll("#schedule [data-start][data-end]")];
 if (rows.length) {
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }).format(new Date());
   const current = rows.find(row => row.dataset.start <= today && today <= row.dataset.end);

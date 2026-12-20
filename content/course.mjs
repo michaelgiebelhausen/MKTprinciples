@@ -141,9 +141,10 @@ export const schedule = [
 ];
 
 export const modules = schedule.filter(entry => entry.kind === "module");
+export const oralExamWindow = { start: "2027-02-22", end: "2027-02-24" };
+
 export const milestones = [
   { id: "project-1", title: "Project 1 · Marketing plan", dates: "Feb 21 due · Feb 24 proposed close", week: "06", href: "/projects/#project-1" },
-  { id: "oral", title: "Exam 1 · Recorded oral", dates: "Feb 22–24 · Proposed window", week: "07", href: "/policies/#exams" },
   { id: "project-2", title: "Project 2 · AI storefront", dates: "Apr 18 due · Apr 21 proposed close", week: "12", href: "/projects/#project-2" },
 ];
 
