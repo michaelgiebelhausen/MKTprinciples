@@ -156,6 +156,7 @@ p, li { overflow-wrap: anywhere; }
   background: var(--cc-paper);
   box-shadow: 0 .65rem 1.5rem #1b102aa8;
 }
+.hero-case { margin-top: .75rem; font-size: .9rem; max-width: 40ch; }
 .case-frame {
   aspect-ratio: 1.2;
   overflow: hidden;
@@ -440,6 +441,18 @@ p, li { overflow-wrap: anywhere; }
 .module-intro h2, .reading h2, .guide-section h2, .guide-content h2 { font-size: clamp(1.8rem, 4vw, 3.5rem); }
 .module-intro p, .reading p, .guide-section p, .guide-content p { max-width: var(--cc-measure); margin-top: .6rem; }
 .module-intro .action, .guide-content .action { margin-top: .85rem; }
+.reading-options { margin-block: 1.1rem; border-top: 1px solid var(--cc-rule); }
+.reading-options > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .4rem 1rem; padding-block: .85rem; border-bottom: 1px solid var(--cc-rule); }
+.reading-options dt { font-weight: 700; color: var(--cc-diploma); }
+.reading-options dd { margin: 0; }
+.reading-note { border-inline-start: 3px solid var(--cc-accent); padding-inline-start: .85rem; }
+.reading-supplements { padding-inline-start: 1.35rem; }
+.reading-supplements li + li { margin-top: .4rem; }
+.reading-editions { margin-top: 1rem; }
+.reading-editions summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 600px) {
+  .reading-options > div { grid-template-columns: minmax(0, 1fr); }
+}
 .guide-section { border-block-start: 1px solid var(--cc-rule); padding-block-start: 1.1rem; }
 .guide-section .small-label { margin: 0 0 .4rem; }
 .guide-section h3 { margin-top: 1.5rem; font-size: 1.55rem; }
@@ -525,3 +538,16 @@ p, li { overflow-wrap: anywhere; }
   .resource { min-height: 2.75rem; }
   .slide { min-height: initial; }
 }
+
+/* Two semester halves */
+.section-heading p { max-width: 48ch; }
+.chapter-open h3 { font-size: clamp(2rem, 4.4vw, 4.5rem); text-wrap: balance; }
+.module-week .week-topic { grid-column: 2 / -1; }
+@media (max-width: 760px) {
+  .module-week .week-topic { grid-column: 1 / -1; }
+}
+.grades { width: 100%; border-collapse: collapse; margin-bottom: 2rem; text-align: left; }
+.grades :is(th,td) { padding: .9rem .7rem; border-bottom: 1px solid var(--cc-rule); }
+.grades tr > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.grades thead, .grades tfoot { background: #2e1a47; color: white; font-weight: 700; }
+.grades tbody th { font-weight: 500; }
